@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050810;
+    color: #E9EAF4;
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Плавная анимация перелива глубокого синего градиента (#06091D -> #0C1139) */
+@keyframes synrixBlueShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes synrixOrbFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+@layer utilities {
+  /* Выразительное матовое стекло на базе переливающегося градиента #06091D -> #0C1139 */
+  .synrix-glass-panel {
+    background-image: linear-gradient(
+      135deg,
+      rgba(6, 9, 29, 0.72) 0%,
+      rgba(12, 17, 57, 0.64) 38%,
+      rgba(20, 29, 88, 0.56) 52%,
+      rgba(12, 17, 57, 0.66) 72%,
+      rgba(6, 9, 29, 0.76) 100%
+    );
+    background-size: 240% 240%;
+    animation: synrixBlueShimmer 9s ease-in-out infinite;
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-color: rgba(233, 234, 244, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(233, 234, 244, 0.30),
+      inset 0 -1px 0 rgba(6, 9, 29, 0.72),
+      0 14px 36px -10px rgba(2, 4, 14, 0.85);
+  }
+
+  .synrix-glass-card {
+    background-image: linear-gradient(
+      135deg,
+      rgba(6, 9, 29, 0.66) 0%,
+      rgba(12, 17, 57, 0.58) 35%,
+      rgba(22, 31, 96, 0.50) 50%,
+      rgba(12, 17, 57, 0.60) 68%,
+      rgba(6, 9, 29, 0.70) 100%
+    );
+    background-size: 240% 240%;
+    animation: synrixBlueShimmer 8s ease-in-out infinite;
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    border-color: rgba(233, 234, 244, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(233, 234, 244, 0.32),
+      inset 1px 0 0 rgba(233, 234, 244, 0.14),
+      inset 0 -1px 0 rgba(6, 9, 29, 0.65),
+      0 16px 38px -12px rgba(2, 4, 14, 0.88);
+  }
+
+  .synrix-glass-card-muted {
+    background-image: linear-gradient(
+      135deg,
+      rgba(6, 9, 29, 0.48) 0%,
+      rgba(12, 17, 57, 0.42) 50%,
+      rgba(6, 9, 29, 0.52) 100%
+    );
+    background-size: 220% 220%;
+    animation: synrixBlueShimmer 10s ease-in-out infinite;
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-color: rgba(233, 234, 244, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(233, 234, 244, 0.18),
+      0 10px 26px -10px rgba(2, 4, 14, 0.75);
+  }
+
+  /* Активные кнопки и выделенные вкладки с переливом #06091D -> #0C1139 */
+  .synrix-blue-shimmer {
+    background-image: linear-gradient(
+      120deg,
+      #06091D 0%,
+      #0C1139 32%,
+      #1A2675 50%,
+      #0C1139 68%,
+      #06091D 100%
+    );
+    background-size: 240% 240%;
+    animation: synrixBlueShimmer 6.5s ease-in-out infinite;
+    backdrop-filter: blur(18px) saturate(175%);
+    -webkit-backdrop-filter: blur(18px) saturate(175%);
+    box-shadow:
+      inset 0 1px 0 rgba(233, 234, 244, 0.42),
+      inset 0 -1px 0 rgba(6, 9, 29, 0.8),
+      0 8px 24px -6px rgba(6, 9, 29, 0.9);
+  }
+
+  .synrix-blue-shimmer:hover {
+    filter: brightness(1.16);
+  }
+}
+
+/* Тонкий скроллбар в стиле Glassmorphism с оттенком #E9EAF4 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050810;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(233, 234, 244, 0.16);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(233, 234, 244, 0.28);
+}

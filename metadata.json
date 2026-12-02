@@ -1,0 +1,6 @@
+{
+  "name": "SYNRIX — Android Dark Futuristic Workspace",
+  "description": "Нативный Android-фундамент SYNRIX на Kotlin и Jetpack Compose (Material 3) с интерактивным живым превью интерфейса и исходным кодом.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

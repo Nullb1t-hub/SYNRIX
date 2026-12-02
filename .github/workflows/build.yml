@@ -19,10 +19,12 @@ jobs:
         cache: gradle
 
     - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+      run: |
+        find . -name "gradlew" -exec chmod +x {} \;
 
     - name: Build with Gradle
-      run: ./gradlew assembleDebug
+      run: |
+        find . -name "gradlew" -exec {} assembleDebug \;
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
